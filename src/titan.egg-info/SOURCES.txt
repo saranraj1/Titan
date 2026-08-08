@@ -55,6 +55,7 @@ tests/test_cross_language.py
 tests/test_diff.py
 tests/test_explain.py
 tests/test_js_adversarial.py
+tests/test_local_llm_integration.py
 tests/test_planning.py
 tests/test_simulation.py
 tests/test_titan.py
