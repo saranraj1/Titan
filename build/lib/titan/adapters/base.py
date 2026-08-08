@@ -52,6 +52,17 @@ class TitanAdapter:
 
     # -- Status & Availability ---------------------------------------
 
+    @staticmethod
+    def verify_version_compatibility(required_version: str, current_version: str = CORE_VERSION) -> bool:
+        """Verify version compatibility deterministically. Raises VersionMismatchError on major mismatch."""
+        req_major = required_version.split(".")[0]
+        cur_major = current_version.split(".")[0]
+        if req_major != cur_major:
+            raise VersionMismatchError(
+                f"Incompatible TITAN Core version: required >={req_major}.0.0, got {current_version}"
+            )
+        return True
+
     def get_status(self) -> dict[str, Any]:
         """Check TITAN index availability, version, and repository health."""
         t = self._get_titan()

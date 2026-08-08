@@ -1,7 +1,6 @@
 // TITAN VS Code Extension - Transpiled CommonJS Bundle (TITAN 1.0.0)
 const vscode = require('vscode');
 const cp = require('child_process');
-const path = require('path');
 
 function activate(context) {
     const statusProvider = new TitanStatusTreeProvider();

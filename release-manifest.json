@@ -1,13 +1,18 @@
 {
   "product_name": "TITAN Code Intelligence Ecosystem",
   "version": "1.0.0",
-  "core_baseline_sha": "LOCAL-RELEASE-1.0.0-FROZEN",
+  "provenance_model": "two-stage-deterministic",
+  "release_tag": "v1.0.0",
   "core_version": "1.0.0",
   "agent_protocol_version": "1.0.0",
   "vscode_extension_version": "1.0.0",
   "claude_skill_version": "1.0.0",
   "ci_integration_version": "1.0.0",
   "release_environment": "Windows 11 + Python 3.11.5",
+  "out_of_scope_environments": [
+    "Linux",
+    "macOS"
+  ],
   "test_summary": {
     "collected": 282,
     "passed": 282,
@@ -17,21 +22,29 @@
   "artifacts": {
     "python_wheel": {
       "path": "dist/titan-1.0.0-py3-none-any.whl",
-      "size_bytes": 120708,
-      "sha256": "3487c43644835bb639aaa50350089b4b2b94be10b9e11a7131e2ef3ae4cadfde"
+      "size_bytes": 120873,
+      "sha256": "e7d71e25ff99af8a162eeb7da666d7f45d71005276d421f1ec003167555d2e2c"
     },
     "vscode_vsix": {
       "path": "dist/titan-1.0.0.vsix",
-      "size_bytes": 3769,
-      "sha256": "cde72f16e0e6b31e1375fdef65c6142247d3912d453d4b6adb73b7edbccf6a1f"
+      "size_bytes": 3761,
+      "sha256": "6993ce466da4614b78ca1dad0a43b62ce00e6a7eb3da1ed20043a7a5f37c651f"
     },
     "claude_skill": {
       "path": "skills/titan/SKILL.md",
+      "size_bytes": 3567,
       "sha256": "e08a5ebebdc5497dd6f44f749619bcd0691d2199f54ebd5803780b905a4809c4"
     },
     "ci_action": {
       "path": "integrations/ci/action.yml",
+      "size_bytes": 1283,
       "sha256": "19004f6f236923df437378dd49e984ec53c78c8fd809e79ee6fa1eeb118d1c3d"
+    },
+    "ci_runner": {
+      "path": "integrations/ci/titan_ci.py",
+      "size_bytes": 5494,
+      "sha256": "f0d69cd8eb68ca6879850461ace628a249ccba779d244fdc26e41a7afe62d24b"
     }
-  }
+  },
+  "manifest_sha256": "3161a942379115dbd635488b74f5b765ba16074531d073d6860e561bf19af607"
 }

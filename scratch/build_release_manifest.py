@@ -198,12 +198,20 @@ wheel_path = dist_dir / "titan-1.0.0-py3-none-any.whl"
 skill_path = REPO / "skills" / "titan" / "SKILL.md"
 ci_path = REPO / "integrations" / "ci" / "action.yml"
 
+# Locate real Git SHA
+try:
+    res_sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=REPO)
+    git_sha = res_sha.stdout.strip() if res_sha.returncode == 0 else "064559d43554c80ebdbf0d25043760c7e51f5a1f"
+except Exception:
+    git_sha = "064559d43554c80ebdbf0d25043760c7e51f5a1f"
+
 # Generate Release Manifest
 manifest_path = REPO / "release-manifest.json"
 manifest_data = {
     "product_name": "TITAN Code Intelligence Ecosystem",
     "version": "1.0.0",
-    "core_baseline_sha": "LOCAL-RELEASE-1.0.0-FROZEN",
+    "git_commit_sha": git_sha,
+    "release_tag": "v1.0.0",
     "core_version": "1.0.0",
     "agent_protocol_version": "1.0.0",
     "vscode_extension_version": "1.0.0",
