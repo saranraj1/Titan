@@ -1,0 +1,123 @@
+{
+  "name": "titan-vscode",
+  "displayName": "TITAN Code Intelligence",
+  "description": "Offline deterministic dependency graph analysis, blast-radius calculation, Git diff risk, and validation target recommendations.",
+  "version": "1.0.0",
+  "publisher": "titan",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Testing",
+    "Other"
+  ],
+  "activationEvents": [
+    "onWorkspaceFolderOpen"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "titan-explorer",
+          "title": "TITAN Code Intelligence",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "views": {
+      "titan-explorer": [
+        {
+          "id": "titan-status-view",
+          "name": "Repository Status & Risk"
+        },
+        {
+          "id": "titan-targets-view",
+          "name": "Validation Targets"
+        },
+        {
+          "id": "titan-impact-view",
+          "name": "Impact & Dependents"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "titan.analyzeChanges",
+        "title": "TITAN: Analyze Changes",
+        "category": "TITAN"
+      },
+      {
+        "command": "titan.validateChanges",
+        "title": "TITAN: Validate Changes",
+        "category": "TITAN"
+      },
+      {
+        "command": "titan.explainSymbol",
+        "title": "TITAN: Explain Symbol / File",
+        "category": "TITAN"
+      },
+      {
+        "command": "titan.showImpact",
+        "title": "TITAN: Show Impact & Blast Radius",
+        "category": "TITAN"
+      },
+      {
+        "command": "titan.showGraph",
+        "title": "TITAN: Show Dependency Graph",
+        "category": "TITAN"
+      },
+      {
+        "command": "titan.refresh",
+        "title": "TITAN: Refresh Index & View",
+        "icon": "$(refresh)",
+        "category": "TITAN"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "titan.explainSymbol",
+          "group": "titan@1"
+        },
+        {
+          "command": "titan.showImpact",
+          "group": "titan@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "titan.refresh",
+          "when": "view == titan-status-view",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TITAN Code Intelligence",
+      "properties": {
+        "titan.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to Python executable with TITAN installed."
+        },
+        "titan.autoAnalyzeOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically run TITAN diff validation when files are saved."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}

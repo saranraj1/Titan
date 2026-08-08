@@ -1,0 +1,34 @@
+name: "TITAN Change & Validation Intelligence"
+description: "Offline static dependency analysis, blast-radius calculation, Git diff risk evaluation, and validation target recommendations."
+inputs:
+  repo-path:
+    description: "Path to repository root"
+    required: false
+    default: "."
+  git-ref:
+    description: "Git ref or commit range to analyze (e.g. origin/main..HEAD)"
+    required: false
+    default: ""
+  fail-on-risk:
+    description: "Fail workflow if risk meets or exceeds threshold (HIGH, MEDIUM, LOW)"
+    required: false
+    default: ""
+outputs:
+  risk:
+    description: "Change risk rating (LOW, MEDIUM, HIGH)"
+  report-path:
+    description: "Path to generated JSON report"
+  summary-path:
+    description: "Path to generated Markdown summary"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Run TITAN CI Action
+      shell: bash
+      run: |
+        python -m pip install titan --no-deps || python -m pip install .
+        python integrations/ci/titan_ci.py --repo "${{ inputs.repo-path }}" ${{ inputs.git-ref != '' && format('--ref {0}', inputs.git-ref) || '' }} ${{ inputs.fail-on-risk != '' && format('--fail-on-risk {0}', inputs.fail-on-risk) || '' }}

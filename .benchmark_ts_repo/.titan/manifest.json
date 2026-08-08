@@ -1,0 +1,82 @@
+{
+ "cache": {},
+ "codec": "zstd-3",
+ "current": {
+  "entries": [
+   [
+    "src/app.ts",
+    "b1a12913dffd0698e7a9a0ef78266bcc",
+    4,
+    1,
+    8,
+    "d69a8fb8f5ccc6687b88aaddb2fc5116"
+   ],
+   [
+    "src/dead_code.ts",
+    "e2bb537786a16bd955e412653ed6bb7b",
+    4,
+    1,
+    3,
+    "1d6e1408deb0a635d5a960639bd01160"
+   ],
+   [
+    "src/dynamic.ts",
+    "9b8ac8bea8ccc0ee9ffcfa2186001101",
+    4,
+    1,
+    3,
+    "24148d7110c03d0b96ed6ed87db9f124"
+   ],
+   [
+    "src/components/UserCard.tsx",
+    "fef3ec9f8771c35cfb3ceeeee31ee642",
+    4,
+    1,
+    8,
+    "ca59204dfea13a8eaa06493b8756a7e7"
+   ],
+   [
+    "src/services/user.ts",
+    "dee8b6534a978d8ff4cd1b5f4be21408",
+    4,
+    1,
+    11,
+    "d58d161ec564663344f1252c8e60d2ba"
+   ],
+   [
+    "src/types/user.ts",
+    "dda7f5ef27d91c0190887048711f207a",
+    4,
+    1,
+    12,
+    "e076410352cadb1d79e15607e8d3874c"
+   ],
+   [
+    "src/utils/format.ts",
+    "f68a4a330789076b90eda94f46ba4916",
+    4,
+    1,
+    3,
+    "ad54c49578550e0f63bd302c1e322f40"
+   ]
+  ],
+  "head": null,
+  "root": "c649cca2f037750366f319d0374b61fd"
+ },
+ "hash_algo": "blake2b-128",
+ "schema_version": 1,
+ "segments": [
+  "seg-00000.facts"
+ ],
+ "stats": {
+  "extracted": 7,
+  "facts": 43,
+  "files": 7,
+  "interner_repaired": 0,
+  "loc": 48,
+  "recovered_bytes": 0,
+  "reused": 0,
+  "seconds": 0.112,
+  "skipped": 0
+ }
+}

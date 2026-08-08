@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: titan
+Version: 1.0.0
+Summary: Offline code-intelligence engine: immutable fact ledger + incremental Datalog + proof trees
+Requires-Python: >=3.11
+License-File: LICENSE
+Provides-Extra: fast
+Requires-Dist: blake3>=0.4; extra == "fast"
+Requires-Dist: zstandard>=0.22; extra == "fast"
+Provides-Extra: stats
+Requires-Dist: numpy>=1.26; extra == "stats"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Dynamic: license-file

@@ -1,0 +1,10 @@
+
+[dev]
+pytest>=8
+
+[fast]
+blake3>=0.4
+zstandard>=0.22
+
+[stats]
+numpy>=1.26
