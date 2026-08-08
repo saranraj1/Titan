@@ -187,7 +187,8 @@ titan validate [<ref>]
 
 ## Self-Test Examples (Run Directly in the TITAN Repo)
 
-You can run each of the following commands in PowerShell from the root of the TITAN repository (`c:\Production level projects\TITAN`):
+You can run each of the following commands in PowerShell from the root of the cloned TITAN repository:
+
 
 ### 1. Basic Health & Diagnostics
 

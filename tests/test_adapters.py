@@ -153,13 +153,13 @@ def test_generic_agent_protocol_simulate_change(sample_repo):
     req1 = AgentAnalysisRequest(operation="simulate_change", target="module_a.py", change_type="file")
     resp1 = agent.execute(req1)
     assert resp1.status == "success"
-    assert "direct_fallout" in resp1.result
+    assert "direct_impacts" in resp1.result
 
     # Symbol removal simulation
     req2 = AgentAnalysisRequest(operation="simulate_change", target="func_a", change_type="remove-symbol")
     resp2 = agent.execute(req2)
     assert resp2.status == "success"
-    assert "transitive_fallout" in resp2.result
+    assert "total_affected" in resp2.result
 
     # Endpoint simulation via dict
     resp3 = agent.execute({
@@ -169,6 +169,7 @@ def test_generic_agent_protocol_simulate_change(sample_repo):
     })
     assert resp3.status == "success"
     agent.adapter.close()
+
 
 
 def test_version_compatibility_matching():

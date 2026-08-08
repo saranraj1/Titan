@@ -14,8 +14,8 @@
     "macOS"
   ],
   "test_summary": {
-    "collected": 290,
-    "passed": 290,
+    "collected": 291,
+    "passed": 291,
     "failed": 0,
     "skipped": 0
   },
@@ -23,7 +23,7 @@
     "python_wheel": {
       "path": "dist/titan-1.0.0-py3-none-any.whl",
       "size_bytes": 126049,
-      "sha256": "8da9db4315807d346b96feac6597a57bb2642dfec5595897577a99533a00f964"
+      "sha256": "92bfec7e2d3b0ba04d6b76e79cf1ddd5d81b7db561f4608e4fedd6bb1fefbd62"
     },
     "vscode_vsix": {
       "path": "dist/titan-1.0.0.vsix",
@@ -46,5 +46,5 @@
       "sha256": "f0d69cd8eb68ca6879850461ace628a249ccba779d244fdc26e41a7afe62d24b"
     }
   },
-  "manifest_sha256": "0e851ac1a94bacfc61186a59395b2a128428405847082ef354848553f9c0ada1"
+  "manifest_sha256": "c77484febb492eab675160b3fc1683995b6a044ca790e99e0e67ee27a4b14f05"
 }

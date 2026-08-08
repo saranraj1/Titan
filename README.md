@@ -5,7 +5,8 @@
 [![Python](https://img.shields.io/badge/python-3.11-brightgreen.svg)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2011%20Verified-blue.svg)](./docs/release/known-limitations.md)
-[![Tests](https://img.shields.io/badge/tests-290%20passed-success.svg)](./docs/contributing/testing.md)
+[![Tests](https://img.shields.io/badge/tests-291%20passed-success.svg)](./docs/contributing/testing.md)
+
 
 **TITAN** is a static code-intelligence engine for multi-language repositories (Python, JavaScript, TypeScript, TSX). It combines **AST-based syntactic extraction**, **Git co-change history analysis**, and **stratified Datalog logic reasoning** to analyze codebase structure, predict impact radiuses, recommend target test suites, and assess change risk **before and after code modifications**.
 
