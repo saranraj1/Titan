@@ -1,30 +1,39 @@
 # 5-Minute Quickstart Guide
 
-This guide walks you through indexing a Git repository and executing key analysis commands in under 5 minutes.
+This guide walks you through installing TITAN, indexing a repository, and running impact analysis, diff risk calculations, and validation target selection in under 5 minutes.
 
 ---
 
-## Step 1: Open Your Repository in PowerShell
+## Step 1: Install TITAN
+
+Requires **Python 3.11+** and **Git** on Windows 11.
+
+```powershell
+cd C:\path\to\TITAN
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e .
+```
+
+Verify installation:
+
+```powershell
+titan --version
+# Expected output: titan 1.0.0
+```
+
+---
+
+## Step 2: Open and Index a Repository
 
 Navigate to any Git repository containing Python, JavaScript, TypeScript, or TSX files:
 
 ```powershell
 cd C:\path\to\your\project
-```
-
-Ensure the directory is a Git repository (`git status` works).
-
----
-
-## Step 2: Index the Repository
-
-Run `titan index` to scan source files, extract language AST facts, and extract Git co-change history:
-
-```powershell
 titan index
 ```
 
-Example Output:
+Output:
 
 ```text
 [TITAN Indexing Complete]
@@ -36,72 +45,21 @@ Example Output:
   Indexing Time: 0.18s
 ```
 
-The index is stored locally inside `.titan/`.
-
 ---
 
-## Step 3: Check Extraction Coverage
+## Step 3: Check Coverage
 
-Verify how much of your codebase TITAN understood:
+Verify extraction completeness:
 
 ```powershell
 titan coverage
 ```
 
-Example Output:
-
-```text
-[TITAN Coverage Report]
-  Total Files: 42
-  Total Symbols: 312
-  Import Resolution Rate: 1.0000 (100.0%)
-  Unresolved References: 0
-  Coverage Health: EXCELLENT
-```
-
-> [!TIP]
-> Always check `titan coverage` first. High coverage ensures reliable impact analysis and diff risk calculations.
-
 ---
 
-## Step 4: Inspect Dependency Graph
+## Step 4: Analyze Pre-Edit Impact
 
-View dependency edges for a specific file:
-
-```powershell
-titan graph src/app.py
-```
-
-Example Output:
-
-```text
-[Dependency Edges for src/app.py]
-  <- Imported By: src/api.py (static_import)
-  <- Imported By: tests/test_api.py (static_import)
-  <-> Historical Co-Change: src/config.py (co_change_count: 5)
-```
-
----
-
-## Step 5: Analyze Impact Before Editing
-
-Before modifying a file, predict what modules will be affected:
-
-```powershell
-titan impact src/app.py
-```
-
-Example Output:
-
-```text
-[Impact Analysis: src/app.py]
-  Rank  Impacted File        Risk Score  Evidence Channels
-  1     src/api.py           0.8250      static, historical
-  2     tests/test_api.py    0.7420      static, historical
-  3     src/config.py        0.4100      historical
-```
-
-To see the exact Datalog proof tree explaining why `src/api.py` is impacted, append `--why`:
+Before modifying a file, predict downstream impact radiuses:
 
 ```powershell
 titan impact src/app.py --why
@@ -109,48 +67,28 @@ titan impact src/app.py --why
 
 ---
 
-## Step 6: Evaluate Active Changes with `titan diff`
+## Step 5: Analyze Working-Tree Diff Risk
 
-Make an edit to a file or stage changes in Git, then run `titan diff` to evaluate change risk:
+After modifying files, evaluate change risk:
 
 ```powershell
 titan diff
 ```
 
-Example Output:
-
-```text
-[TITAN Change Diff & Risk Analysis]
-  Risk Level: MEDIUM
-  Changed Files (1):
-    - src/app.py
-  Impacted Dependents (2):
-    - src/api.py
-    - tests/test_api.py
-```
-
 ---
 
-## Step 7: Get Recommended Test Validation Targets
+## Step 6: Get Recommended Test Validation Targets
 
-Find out which test files you need to run to validate your modifications:
+Get the exact target test files to execute:
 
 ```powershell
 titan validate
 ```
 
-Example Output:
-
-```text
-[Recommended Validation Targets]
-  Priority 1 [HIGH]: tests/test_api.py (Direct dependent of modified src/app.py)
-  Priority 2 [MEDIUM]: tests/test_app.py (Direct unit test for src/app.py)
-```
-
 ---
 
-## What's Next?
+## Next Steps
 
-- Read **[Your First Analysis Guide](file:///c:/Production%20level%20projects/TITAN/docs/getting-started/first-analysis.md)** for a deep-dive walkthrough.
-- Learn about **[Core Concepts](file:///c:/Production%20level%20projects/TITAN/docs/getting-started/concepts.md)**.
-- Explore **[Ecosystem Integrations](file:///c:/Production%20level%20projects/TITAN/docs/integrations/README.md)** (Claude Code, VS Code, GitHub Actions).
+- Read **[Installation Guide](./installation.md)**.
+- Explore **[Core Concepts](./concepts.md)**.
+- Read **[Your First Analysis](./first-analysis.md)**.

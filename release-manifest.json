@@ -23,17 +23,17 @@
     "python_wheel": {
       "path": "dist/titan-1.0.0-py3-none-any.whl",
       "size_bytes": 120873,
-      "sha256": "20665757b8e2e56baee7777b23babd16cfe9da8bf38d3ed290983d144fa28819"
+      "sha256": "6d8b8018dfa1df69e92e67e723957dd564a3d49690a83f28e078d890ee8ed5e7"
     },
     "vscode_vsix": {
       "path": "dist/titan-1.0.0.vsix",
       "size_bytes": 3761,
-      "sha256": "5265c55cb4153e5abbd88588510c08fc084963c32dd06f6ae8b80e5f9192c98a"
+      "sha256": "a56a8eda55faf458b7304a9e15af7a9a5211e0a9722e102ef0e5c9f2dce0c628"
     },
     "claude_skill": {
       "path": "skills/titan/SKILL.md",
-      "size_bytes": 14045,
-      "sha256": "dd1ba372df8d90427e0f301741059061384f0f0bf77492b88458415b8e0fd57e"
+      "size_bytes": 13799,
+      "sha256": "0a187f87fc6f1781f2febb468990e77ac7dfdb2f9f5d78c141375d1b25be37f1"
     },
     "ci_action": {
       "path": "integrations/ci/action.yml",
@@ -46,5 +46,5 @@
       "sha256": "f0d69cd8eb68ca6879850461ace628a249ccba779d244fdc26e41a7afe62d24b"
     }
   },
-  "manifest_sha256": "6a35284c96defe87719978cc8179f7d6476bf3158de8043d9cb25b91724d92f2"
+  "manifest_sha256": "8835b8a6493d94e5b0b49f73688348f0638ff239a0fd34b7d9c928debc374ed8"
 }

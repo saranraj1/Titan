@@ -724,12 +724,12 @@ Consult TITAN documentation for supported features and known limitations.
 
 For detailed information, consult:
 
-- [Getting Started](file:///c:/Production%20level%20projects/TITAN/docs/getting-started/quickstart.md)
-- [User Guides](file:///c:/Production%20level%20projects/TITAN/docs/guides/analyzing-changes.md)
-- [Ecosystem Integrations](file:///c:/Production%20level%20projects/TITAN/docs/integrations/README.md)
-- [CLI Reference](file:///c:/Production%20level%20projects/TITAN/docs/reference/cli.md)
-- [Architecture Deep-Dive](file:///c:/Production%20level%20projects/TITAN/docs/architecture/overview.md)
-- [Security & Privacy](file:///c:/Production%20level%20projects/TITAN/docs/security/security-model.md)
+- [Getting Started](../../docs/getting-started/quickstart.md)
+- [User Guides](../../docs/guides/analyzing-changes.md)
+- [Ecosystem Integrations](../../docs/integrations/README.md)
+- [CLI Reference](../../docs/reference/cli.md)
+- [Architecture Deep-Dive](../../docs/architecture/overview.md)
+- [Security & Privacy](../../docs/security/security-model.md)
 
 Use the official TITAN documentation as the authoritative source for detailed CLI, API, integration, and architecture behavior.
 

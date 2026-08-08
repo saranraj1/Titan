@@ -1,37 +1,21 @@
-# Configuration & Environment Reference
+# Configuration Reference
 
-TITAN requires zero mandatory configuration files to run out of the box. Default behavior is controlled via environment variables and project-level `.gitignore` files.
+Configuration options, environment variables, and `.gitignore` handling.
 
 ---
 
 ## Environment Variables
 
-| Variable Name | Purpose | Default Value | Example |
-| :--- | :--- | :--- | :--- |
-| `TITAN_HOME` | Custom directory for global cache & temporary storage | `%USERPROFILE%\.titan` | `C:\cache\titan` |
-| `PYTHONPATH` | Path to `src/` directory if running TITAN from source checkout | None | `c:\Production level projects\TITAN\src` |
+- `TITAN_HOME`: Base directory for global cache. Default: `%USERPROFILE%\.titan`.
+- `PYTHONPATH`: Required if running `python -m titan.cli` directly from source checkout.
 
 ---
 
-## Index Storage Location
+## `.gitignore` Integration
 
-By default, TITAN stores facts in a local `.titan` directory inside your target repository root:
+TITAN automatically respects repository `.gitignore` rules during file walking.
 
-```text
-C:\path\to\your\project\.titan\
-├── manifest.json
-└── segments\
-    ├── frame_0001.bin
-    └── frame_0002.bin
-```
-
----
-
-## Ignoring Directories
-
-TITAN automatically respects repository `.gitignore` files.
-
-To prevent TITAN from parsing temporary build folders or vendor scripts, ensure they are listed in `.gitignore`:
+Recommended `.gitignore` entries:
 
 ```gitignore
 .venv/
@@ -45,5 +29,5 @@ build/
 
 ## Next Steps
 
-- Explore **[Exit Codes Reference](file:///c:/Production%20level%20projects/TITAN/docs/reference/exit-codes.md)**.
-- Read **[Risk Model Specification](file:///c:/Production%20level%20projects/TITAN/docs/reference/risk-model.md)**.
+- Read **[Python API Reference](./python-api.md)**.
+- Read **[Output Schema Reference](./output-schema.md)**.
