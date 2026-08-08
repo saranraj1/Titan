@@ -44,6 +44,30 @@
     "9b7cb65da4b28f8d53c5ca60234046e3"
    ],
    [
+    "integrations/ci/titan_ci.py",
+    "04f39912ef47d81b5db7f9db5c4a34fb",
+    1,
+    1,
+    136,
+    "9d9ff7234c9d3064c5f9263e9958794b"
+   ],
+   [
+    "integrations/vscode/out/extension.js",
+    "22e02e1182b55f24147e9f4358fb2c72",
+    3,
+    1,
+    145,
+    "bed030dbe6d3c664676e30f3845016d4"
+   ],
+   [
+    "integrations/vscode/src/extension.ts",
+    "98aa1dbcc96a54f22bb2cf19f78276bf",
+    4,
+    1,
+    272,
+    "3fe5ded686dd76db336111c5c57b56f0"
+   ],
+   [
     "scratch/audit_cli.py",
     "5976ece76bdc92fe7a2e1e72edc9b766",
     1,
@@ -60,12 +84,36 @@
     "496858b18938f33eda562bfc9763c02c"
    ],
    [
+    "scratch/audit_consumer_smoke.py",
+    "b6e7ed737af19b60afbc36416df4da23",
+    1,
+    1,
+    149,
+    "4e9563f15a812926cae3d24855d2127a"
+   ],
+   [
+    "scratch/audit_contract_version.py",
+    "ab9034254c97633e0b0da54ee6f5ce17",
+    1,
+    1,
+    97,
+    "97efedd56c3e5a5b05e9990c6978c3af"
+   ],
+   [
     "scratch/audit_datalog.py",
     "fd39cd060e1b80c2883932ff392c13bf",
     1,
     1,
     155,
     "89904e70a92383812c3fae093c8a4b95"
+   ],
+   [
+    "scratch/audit_docs.py",
+    "3a206b20fc6483190d72ee462be40976",
+    1,
+    1,
+    190,
+    "9a32b62ae51455c4d39fc9c863eda46e"
    ],
    [
     "scratch/audit_extractors.py",
@@ -92,12 +140,28 @@
     "2ffde2732037b612d7f1af67cd20a1ae"
    ],
    [
+    "scratch/build_release_manifest.py",
+    "f7256bea658aa93619ca4aa261301384",
+    1,
+    1,
+    253,
+    "7bc6a1d3fa95c5dfaa64b332de5dbfb7"
+   ],
+   [
     "scratch/debug_sim.py",
     "29770d8cc674ed73392ab559463b98cf",
     1,
     1,
     41,
     "cafedc91dcc3aac6c4c326a7c95906a5"
+   ],
+   [
+    "scratch/finalize_provenance.py",
+    "aaa3354bd1d0891a82a8af1788144c3d",
+    1,
+    1,
+    253,
+    "f13833a7d7ba0e80372419ca36626b32"
    ],
    [
     "scratch/release_gate_script1.py",
@@ -149,11 +213,11 @@
    ],
    [
     "src/titan/__init__.py",
-    "864a7bbc06321cf110e7c12bd2144442",
+    "2bc1142bb90aba576a2efaa3fc68501d",
     1,
     1,
     4,
-    "f9d99d2942ee4a9fe8b5f046abdf75cf"
+    "6d9ff45daf6f35ffe178ca667bca37bb"
    ],
    [
     "src/titan/cli.py",
@@ -202,6 +266,30 @@
     1,
     152,
     "5b576eda43fdb1757c6014915008b8d1"
+   ],
+   [
+    "src/titan/adapters/__init__.py",
+    "d4d6cfa2fc38a08663965ccc97eb9c9c",
+    1,
+    1,
+    17,
+    "3eb07a722e10900f550c470de02a9730"
+   ],
+   [
+    "src/titan/adapters/base.py",
+    "50269fc4298388fc37cf0c6e0de602bb",
+    1,
+    1,
+    168,
+    "d2285de9ab9b574b95ec0d8143d4dce2"
+   ],
+   [
+    "src/titan/adapters/protocol.py",
+    "1bd0846fe137ca8d7c1874b88059f774",
+    1,
+    1,
+    181,
+    "284cf37e3a5c59f678bc89b0836618b6"
    ],
    [
     "src/titan/datalog/__init__.py",
@@ -468,6 +556,22 @@
     "cae66941d9efbd404e4d88758ea67670"
    ],
    [
+    "tests/test_adapters.py",
+    "5c49e37f3554fca98c77abd9fdbc10ea",
+    1,
+    1,
+    158,
+    "74533062f9db5f819a6292b8f2973154"
+   ],
+   [
+    "tests/test_ci.py",
+    "67a00bdbf3e383f1c00ec0f6132c6720",
+    1,
+    1,
+    96,
+    "8ec833ad3efb51aefdcbeaae94340209"
+   ],
+   [
     "tests/test_cross_language.py",
     "29d81e5954b6f3cfc56d10ec19c1cdb9",
     1,
@@ -546,10 +650,18 @@
     1,
     523,
     "89c0dd1b588c90a9e2be6850f81c68d1"
+   ],
+   [
+    "@git",
+    "2f73a8aa5413ed041b67024aa49814c7",
+    2,
+    1,
+    0,
+    "b565d33f28a7ac2c7a0f43fa3663ec3c45b98c37"
    ]
   ],
-  "head": null,
-  "root": "a77be1b8fadfce7ee0a868cb37d4d044"
+  "head": "b565d33f28a7ac2c7a0f43fa3663ec3c45b98c37",
+  "root": "68d08e104d66c1c42f6ced77af58e380"
  },
  "hash_algo": "blake2b-128",
  "schema_version": 1,
@@ -557,14 +669,14 @@
   "seg-00000.facts"
  ],
  "stats": {
-  "extracted": 4,
-  "facts": 15685,
-  "files": 68,
+  "extracted": 15,
+  "facts": 16992,
+  "files": 81,
   "interner_repaired": 0,
-  "loc": 19453,
+  "loc": 21568,
   "recovered_bytes": 0,
-  "reused": 64,
-  "seconds": 0.059,
+  "reused": 67,
+  "seconds": 0.479,
   "skipped": 0
  }
 }

@@ -25,6 +25,7 @@ EXPECTED_DOC_FILES = [
     "docs/guides/architecture-exploration.md",
     "docs/guides/working-with-unresolved-analysis.md",
     "docs/guides/ci-workflows.md",
+    "docs/guides/local-llm.md",
     "docs/reference/cli.md",
     "docs/reference/configuration.md",
     "docs/reference/python-api.md",

@@ -23,12 +23,12 @@
     "python_wheel": {
       "path": "dist/titan-1.0.0-py3-none-any.whl",
       "size_bytes": 120873,
-      "sha256": "6d8b8018dfa1df69e92e67e723957dd564a3d49690a83f28e078d890ee8ed5e7"
+      "sha256": "5e74986f41361efc99ba7a81e41285a28e3fce038721356b25a7f05c28362eb1"
     },
     "vscode_vsix": {
       "path": "dist/titan-1.0.0.vsix",
       "size_bytes": 3761,
-      "sha256": "a56a8eda55faf458b7304a9e15af7a9a5211e0a9722e102ef0e5c9f2dce0c628"
+      "sha256": "29d705e0963640372e988826bf7f5d17f31686cec2803503d443f307d455d839"
     },
     "claude_skill": {
       "path": "skills/titan/SKILL.md",
@@ -46,5 +46,5 @@
       "sha256": "f0d69cd8eb68ca6879850461ace628a249ccba779d244fdc26e41a7afe62d24b"
     }
   },
-  "manifest_sha256": "8835b8a6493d94e5b0b49f73688348f0638ff239a0fd34b7d9c928debc374ed8"
+  "manifest_sha256": "8a7249074099677bd22c36996fcb15ff8cac352d3dafcf91c1fc52aeb56f8272"
 }
