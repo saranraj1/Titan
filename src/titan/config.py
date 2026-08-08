@@ -36,8 +36,14 @@ def rules_path(repo: Path | None = None) -> Path:
         local = Path(repo) / "rules" / RULES_FILENAME
         if local.exists():
             return local
-    packaged = Path(__file__).resolve().parent.parent.parent / "rules" / RULES_FILENAME
-    return packaged
+    packaged = Path(__file__).resolve().parent / "rules" / RULES_FILENAME
+    if packaged.exists():
+        return packaged
+    packaged_same = Path(__file__).resolve().parent / RULES_FILENAME
+    if packaged_same.exists():
+        return packaged_same
+    dev_root = Path(__file__).resolve().parent.parent.parent / "rules" / RULES_FILENAME
+    return dev_root
 
 
 def load_params(repo: Path) -> dict[str, float]:

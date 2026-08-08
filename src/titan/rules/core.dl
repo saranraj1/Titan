@@ -1,0 +1,237 @@
+% ============================================================================
+% Titan core rule set -- schema-v1
+%
+% This file is the product. Everything else in the repository is plumbing that
+% gets facts to it and answers away from it. Five of the six "features" in the
+% original plan are in here, and none of them is more than four lines.
+%
+% Read it top to bottom: strata are in dependency order, and every rule has the
+% reason it exists above it. If a rule has no reason written down, delete it.
+% ============================================================================
+
+% Bounded transitive search depth. Import chains longer than 6 hops are not
+% something a reviewer acts on, and the bound is what makes path/3 terminate
+% despite having arithmetic in its head.
+.const MAX_DEPTH = 6
+
+% ---------------------------------------------------------------- base facts
+% Structure, from the manifest.
+.decl file(f, path, lang, loc#)
+.decl module(f, dotted)
+.decl layer(f, rank#)
+.decl param(name, value#)
+
+% Python extractor. Symbols are (file, name) PAIRS, never global ids -- see
+% extract/base.py for why the spec's global symbol id had to go.
+.decl defines(f, name, kind, line#, endline#)
+.decl member(f, name, class_name)
+.decl methname(f, name, plain_name)
+.decl imports(f, dotted, alias, line#)
+.decl imports_maybe(f, dotted, alias, line#)   % speculative submodule edge
+.decl importroot(f, dotted, root, line#)       % import target + top package
+.decl imports_symbol(f, dotted, name, alias, line#)
+.decl reexports(f, name, dotted, src_name)
+.decl wildcard(f, dotted, line#)
+.decl callsite(f, caller, target, line#)
+.decl selfcall(f, caller, method, line#)
+.decl attrcall(f, caller, base, attr, line#)
+.decl inherits(f, sub, super_text)
+.decl entrypoint(f, name, kind)
+.decl complexity(f, mccabe#, loc#)
+.decl unresolved(f, text, line#, reason)
+
+% Git extractor.
+.decl commit(c, author, ts#)
+.decl changed(c, path, added#, deleted#)
+
+% Distributions that pct() ranks against. Declared, not inferred, so a typo
+% in a pct() tag is a load error instead of a silent zero.
+.stat cx = complexity[1]
+.stat ch = churn[1]
+.stat sp = authors[1]
+
+% ============================================================ S0: resolution
+% export/4: what does name N in file F ultimately refer to?
+% This is RECURSIVE, and that recursion is the whole reason the rule engine
+% exists. A package __init__.py that re-exports from another package's
+% __init__.py is a chain, and both Flask and FastAPI have them. The spec's
+% reexports/3 assumed a single hop and would have silently dropped the rest.
+export(F, N, F, N)  :- defines(F, N, _, _, _).
+export(F, N, G, M)  :- reexports(F, N, D, M0), module(P, D), export(P, M0, G, M).
+
+% sym/4: in file F, local alias A refers to symbol M defined in file G.
+sym(F, N, F, N)      :- defines(F, N, _, _, _).
+sym(F, A, G, M)      :- imports_symbol(F, D, N, A, _), module(P, D), export(P, N, G, M).
+% Star imports. Reported honestly rather than ignored: ignoring them loses real
+% edges, and guessing __all__ semantics invents fake ones.
+sym(F, N, G, M)      :- wildcard(F, D, _), module(P, D), export(P, N, G, M).
+
+% A module bound to a local alias, so `db.connect()` can be resolved.
+modalias(F, A, G)    :- imports(F, D, A, _), module(G, D).
+% `from pkg import submodule` binds a module to a local name too. Same rule,
+% different source predicate, and it only fires when the guess resolves.
+modalias(F, A, G)    :- imports_maybe(F, D, A, _), module(G, D).
+
+% Class ancestry. Not a real MRO linearisation -- an ancestor SET, which is
+% what every query here actually needs. Computing C3 linearisation would be
+% correct and useless: no rule below cares about method resolution ORDER.
+ancestor(F, C, F, C)  :- defines(F, C, "class", _, _).
+ancestor(F, C, H, B2) :- inherits(F, C, S), sym(F, S, G, B), ancestor(G, B, H, B2).
+
+% ================================================================= S1: calls
+% Plain name call: foo()
+calls(F, C, G, M) :- callsite(F, C, T, _), sym(F, T, G, M).
+% Module-qualified call: db.connect()
+calls(F, C, G, M) :- attrcall(F, C, A, N, _), modalias(F, A, G),
+                     defines(G, M, _, _, _), methname(G, M, N).
+% Instance/class-qualified call where the base name resolves to a class in tree:
+% Session.close()
+calls(F, C, G, M) :- attrcall(F, C, A, N, _), sym(F, A, G, Cl),
+                     defines(G, Cl, "class", _, _), member(G, M, Cl), methname(G, M, N).
+% self.method() -- resolved against the enclosing class AND its ancestors.
+% Without the ancestor hop, every inherited call is lost and the base class
+% looks dead.
+calls(F, C, G, M) :- selfcall(F, C, N, _), member(F, C, Cl),
+                     ancestor(F, Cl, G, Cl2), member(G, M, Cl2), methname(G, M, N).
+
+% ========================================================== S2: file coupling
+% Direct dependency. Four sources, because an edge is an edge: a module import,
+% a symbol import, a star import, or a resolved cross-file call.
+depends(F, G) :- imports(F, D, _, _), module(G, D), F != G.
+depends(F, G) :- imports_symbol(F, D, _, _, _), module(G, D), F != G.
+depends(F, G) :- imports_maybe(F, D, _, _), module(G, D), F != G.
+depends(F, G) :- wildcard(F, D, _), module(G, D), F != G.
+depends(F, G) :- calls(F, _, G, _), F != G.
+
+% dependents(X, Y): Y depends on X. Read it as "who breaks if X changes".
+dependents(G, F) :- depends(F, G).
+
+% Transitive closure and import cycles. cycle/1 in one line is the entire
+% "Titan Map cycle detection feature" from the original six-product plan.
+reaches(F, G) :- depends(F, G).
+reaches(F, H) :- depends(F, G), reaches(G, H).
+cycle(F)      :- reaches(F, F).
+
+% Bounded path lengths, so distance can be minimised in a later stratum.
+% dist/3 was referenced by the spec's risk formula and never defined anywhere.
+% Writing it is what exposed that it needs its own stratum: min over a
+% recursive relation cannot live inside that recursion.
+path(F, G, 1)  :- depends(F, G).
+path(F, H, D2) :- path(F, G, D), depends(G, H), D < MAX_DEPTH, F != H, D2 = D + 1.
+
+% ============================================================== S3: distance
+dist(F, G, D) :- path(F, G, _), D = min L { path(F, G, L) }.
+
+% =========================================================== S4: reachability
+% Roots: tests, main guards, __all__ exports, route/command decorators, dunder
+% methods. Everything else must be reached to be considered alive.
+reachable(F, N) :- entrypoint(F, N, _).
+reachable(G, M) :- reachable(F, N), calls(F, N, G, M).
+% If a base method is reachable, every override of it is reachable. Omit this
+% and the tool reports every polymorphic implementation in the codebase as dead,
+% which is the fastest possible way to lose a user's trust.
+reachable(G, M) :- reachable(F, N), member(F, N, C), methname(F, N, PN),
+                   ancestor(G, C2, F, C), member(G, M, C2), methname(G, M, PN), G != F.
+
+% ============================================================== S5: dead code
+% Negation, so this MUST be a later stratum than reachable/2. The engine proves
+% that at load time rather than trusting me to keep it true.
+% Constants and classes are excluded: an unreferenced constant is usually
+% configuration, and an unreferenced class is usually instantiated somewhere
+% dynamic. Reporting them buries the real findings.
+dead(F, N) :- defines(F, N, K, _, _), K != "const", K != "class", !reachable(F, N).
+
+% ============================================================ S6: layering
+% layer/2 is operator config (titan.layers), not extracted. A layering is an
+% intention; no amount of source text reveals it. No config file, no rows here,
+% no violations reported -- silence beats an invented architecture.
+violation(F, G) :- depends(F, G), layer(F, LF), layer(G, LG), LG > LF.
+
+% ============================================================== S7: history
+% Join git paths to indexed files ONCE. Every history rule below reads this,
+% which guarantees they all use the same commit population. If churn and
+% cochange ever disagreed about which commits count, P(B|A) would stop being a
+% probability and every risk number would be quietly wrong.
+touched(C, F)    :- changed(C, P, _, _), file(F, P, _, _).
+
+% touched_by/2 exists purely to deduplicate authors before counting. count over
+% an inlined body counts join multiplicity: a file with 40 commits by one
+% person would report 40 authors.
+touched_by(F, A) :- touched(C, F), commit(C, A, _).
+
+churn(F, X)      :- file(F, _, _, _), X = count { touched(C, F) }.
+authors(F, X)    :- file(F, _, _, _), X = count { touched_by(F, A) }.
+
+% ============================================================ S8: co-change
+copair(A, B)      :- touched(C, A), touched(C, B), A != B.
+cochange(A, B, X) :- copair(A, B), X = count { touched(C, A), touched(C, B) }.
+% Recency-weighted co-change. A pair that moved together in 2019 and never
+% since is not evidence about today; decay() halves the weight every 180 days.
+cosum(A, B, X)    :- copair(A, B),
+                     X = sum W { touched(C, A), touched(C, B), commit(C, _, T), W = decay(T) }.
+
+% ============================================================== S9: coupling
+% cochange/3 is in the body only to force stratum ordering: smooth() reads the
+% global co-change base rate through prior(), and that has to be complete
+% before it is read. Making the dependency explicit lets the load-time checker
+% enforce what would otherwise be an invisible ordering assumption.
+coupled(A, B, P) :- cosum(A, B, X), cochange(A, B, _), churn(A, M),
+                    P = smooth(X, M), P > 0.15.
+
+% =============================================================== S10: hotspot
+% Percentile ranks, not raw values. Raw McCabe and raw commit count have
+% different units and no upper bound; adding them means whichever number is
+% larger in this particular repository dominates the score.
+hotspot(F, S) :- complexity(F, C, _), churn(F, N), S = pct("cx", C) * pct("ch", N).
+
+% =========================================================== S11: left joins
+% Datalog has no left join. These pairs are the substitute. Without them a file
+% with no complexity row or no history vanishes from risk/3 entirely -- and a
+% file with no history is a NEW file, exactly the case a reviewer most needs
+% flagged.
+hs(F, S)   :- hotspot(F, S).
+hs(F, 0.0) :- file(F, _, _, _), !hotspot(F, _).
+au(F, S)   :- authors(F, N), S = pct("sp", N).
+au(F, 0.0) :- file(F, _, _, _), !authors(F, _).
+
+% ================================================================ S12: risk
+% Candidates come from two independent channels. A file can appear because the
+% import graph says so, or because history says so, and the interesting answers
+% are the ones only history finds.
+cand(F, G) :- dependents(F, G).
+cand(F, G) :- coupled(F, G, _).
+
+static_r(F, G, S)   :- cand(F, G), dist(G, F, D), S = 1.0 / (1.0 + D).
+static_r(F, G, 0.0) :- cand(F, G), !dist(G, F, _).
+hist_r(F, G, P)     :- coupled(F, G, P).
+hist_r(F, G, 0.0)   :- cand(F, G), !coupled(F, G, _).
+
+% Weights come from param/2, loaded from eval/baseline.json, NOT written here.
+% They are measurements produced by grid search against held-out commits. A
+% weight hard-coded in a rule file is a guess that has been promoted to a
+% constant, and nobody ever re-checks a constant.
+risk(F, G, R) :- cand(F, G), static_r(F, G, S), hist_r(F, G, H),
+                 hs(G, HS), au(G, AU),
+                 param("w1", W1), param("w2", W2), param("w3", W3), param("w4", W4),
+                 R = W1 * S + W2 * H + W3 * HS + W4 * AU.
+
+% Channel attribution, so `titan impact` can say WHY a file is on the list.
+blast(F, G, "static", S)     :- static_r(F, G, S), S > 0.0.
+blast(F, G, "historical", P) :- hist_r(F, G, P), P > 0.0.
+
+% ============================================================= S13: coverage
+% Import resolution rate is success criterion S-1 and the week-5 go/no-go gate.
+% It is computed by rules, from the same facts as everything else, so the number
+% in the report cannot drift from the number the engine actually achieves.
+% An import root is "ours" if some in-tree module IS that root. app/__init__.py
+% gives module(f, "app"), so `import app.session` is recognised as internal
+% without hard-coding a package list or parsing pyproject.toml.
+inroot(R) :- importroot(_, _, R, _), module(_, R).
+
+internal_edge(F, D)    :- importroot(F, D, R, _), inroot(R).
+resolved_internal(F, D) :- internal_edge(F, D), module(_, D).
+missed_internal(F, D)   :- internal_edge(F, D), !module(_, D).
+
+% Third party and stdlib. NOT a failure -- counted separately so the S-1 number
+% stays a measure of Titan and not a measure of the project's dependency count.
+extern(F, D) :- importroot(F, D, R, _), !inroot(R).

@@ -1,10 +1,17 @@
-# Python build artifacts
+# Python build & distribution artifacts
 __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
 build/
 dist/
-.reentry/
+
+# Test & benchmark scratch directories
 .pytest_cache/
+.reentry/
+.benchmark_ts_repo/
+scratch/
+*.zip
+
+# Local TITAN fact store (generated on index)
 .titan/

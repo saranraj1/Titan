@@ -73,6 +73,31 @@ class TestLocalLLMIntegration(unittest.TestCase):
         self.assertIn("suppressed", checked)
         self.assertIn("dropped", checked)
 
+    def test_token_precision_sentence_punctuation_stripping(self):
+        """Verify that sentence-ending punctuation does not cause valid facts to be dropped."""
+        from titan.narrate.guard import vocabulary, offenders
+        facts = ["src/titan/cli.py", "src/titan/config.py", "0.4372", "274"]
+        vocab = vocabulary(facts)
+        
+        self.assertIn("src/titan/cli.py", vocab)
+        self.assertIn("cli.py", vocab)
+        self.assertIn("src/titan/config.py", vocab)
+        self.assertIn("config.py", vocab)
+        
+        # Sentences with trailing punctuation
+        bad1 = offenders("This references src/titan/cli.py.", vocab)
+        self.assertEqual(bad1, [], "Trailing period on valid file token should be stripped")
+
+        bad2 = offenders("This references src/titan/config.py, and 274.", vocab)
+        self.assertEqual(bad2, [], "Trailing comma and period should be stripped")
+
+        # Invalid tokens should still be caught as offenders
+        bad3 = offenders("This references src/titan/cli.js.", vocab)
+        self.assertIn("src/titan/cli.js", bad3)
+
+        bad4 = offenders("This references src/titan/config.py.bak.", vocab)
+        self.assertIn("src/titan/config.py.bak", bad4)
+
 
 if __name__ == "__main__":
     unittest.main()

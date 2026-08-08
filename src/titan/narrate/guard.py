@@ -70,7 +70,8 @@ def vocabulary(facts: list[str]) -> set[str]:
     out: set[str] = set()
     for pat in PATTERNS:
         for m in pat.finditer(blob):
-            out.add(m.group(0).lower())
+            tok = m.group(0).rstrip(".,;:!?)\"'`").lower()
+            out.add(tok)
     # A path implies its own basename is fair game: "api.py" for "app/api.py".
     for tok in list(out):
         if "/" in tok:
@@ -84,7 +85,7 @@ def offenders(sentence: str, vocab: set[str]) -> list[str]:
     stripped = sentence.replace("`", " ").replace("*", " ")
     for pat in PATTERNS:
         for m in pat.finditer(stripped):
-            tok = m.group(0).lower()
+            tok = m.group(0).rstrip(".,;:!?)\"'`").lower()
             if tok not in vocab and tok not in bad:
                 bad.append(tok)
     return bad
