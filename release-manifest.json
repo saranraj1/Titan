@@ -2,7 +2,6 @@
   "product_name": "TITAN Code Intelligence Ecosystem",
   "version": "1.0.0",
   "provenance_model": "two-stage-deterministic",
-  "git_commit_sha": "edb40d3c113399ed4383f91adfc62311c59af67a",
   "release_tag": "v1.0.0",
   "core_version": "1.0.0",
   "agent_protocol_version": "1.0.0",
@@ -24,12 +23,12 @@
     "python_wheel": {
       "path": "dist/titan-1.0.0-py3-none-any.whl",
       "size_bytes": 120873,
-      "sha256": "e7d71e25ff99af8a162eeb7da666d7f45d71005276d421f1ec003167555d2e2c"
+      "sha256": "4e4ecaad299e34ad2dab4fc63688d787a2cee9c587def6af29c880b97bebdcab"
     },
     "vscode_vsix": {
       "path": "dist/titan-1.0.0.vsix",
       "size_bytes": 3761,
-      "sha256": "6993ce466da4614b78ca1dad0a43b62ce00e6a7eb3da1ed20043a7a5f37c651f"
+      "sha256": "bfeb5ae353ecff414aeda54fde8734c159f6586ed54017d02e43ebd66d478622"
     },
     "claude_skill": {
       "path": "skills/titan/SKILL.md",
@@ -47,5 +46,5 @@
       "sha256": "f0d69cd8eb68ca6879850461ace628a249ccba779d244fdc26e41a7afe62d24b"
     }
   },
-  "manifest_sha256": "3161a942379115dbd635488b74f5b765ba16074531d073d6860e561bf19af607"
+  "manifest_sha256": "7b36d60cbda63e1ae42b21c9d3382d6639146c771f5e8f050ceff4d82d2689a6"
 }
