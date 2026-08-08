@@ -2,6 +2,7 @@
   "product_name": "TITAN Code Intelligence Ecosystem",
   "version": "1.0.0",
   "provenance_model": "two-stage-deterministic",
+  "git_commit_sha": "edb40d3c113399ed4383f91adfc62311c59af67a",
   "release_tag": "v1.0.0",
   "core_version": "1.0.0",
   "agent_protocol_version": "1.0.0",
