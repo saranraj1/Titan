@@ -17,4 +17,5 @@ All notable changes to TITAN are documented in this file.
   - Local CI Runner (`integrations/ci/titan_ci.py`)
   - Generic Agent Protocol (`titan.adapters.protocol`)
 - **Documentation System**: Production productization docs system matching the exact `docs/` architecture tree.
-- **282-Test Regression Suite**: 282 passing unit, integration, adversarial, and adapter tests.
+- **290-Test Regression Suite**: 290 passing unit, integration, adversarial, packaging, and adapter tests.
+

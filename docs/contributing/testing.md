@@ -1,17 +1,17 @@
 # Testing Guidelines & Test Runner
 
-Running the 282-test regression suite using pytest.
+Running the 290-test regression suite using pytest.
 
 ---
 
 ## Execution
 
 ```powershell
-$env:PYTHONPATH="src"
-python -m pytest tests/
+pytest -q
 ```
 
-Requires `282 / 282 PASS`.
+Requires `290 / 290 PASS`.
+
 
 ---
 

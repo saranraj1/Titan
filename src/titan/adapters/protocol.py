@@ -35,6 +35,8 @@ class AgentAnalysisRequest:
     ref: str | None = None
     staged: bool = False
     why: bool = True
+    change_type: str = "file"
+    target_symbol: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> AgentAnalysisRequest:
@@ -44,6 +46,8 @@ class AgentAnalysisRequest:
             ref=data.get("ref"),
             staged=data.get("staged", False),
             why=data.get("why", True),
+            change_type=data.get("change_type", "file"),
+            target_symbol=data.get("target_symbol"),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -122,8 +126,12 @@ class GenericAgentAdapter:
                 return self._build_response(op, "success", raw, risk="LOW")
 
             elif op == "simulate_change":
+                target_file = request.target if request.change_type in ("file", "remove-endpoint", "change-endpoint") else None
+                target_symbol = request.target_symbol or (request.target if request.change_type in ("symbol", "remove-symbol") else None)
                 raw = self.adapter.simulate_change(
-                    change_type="file", target_file=request.target
+                    change_type=request.change_type,
+                    target_file=target_file,
+                    target_symbol=target_symbol,
                 )
                 return self._build_response(op, "success", raw, risk="LOW")
 

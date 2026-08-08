@@ -22,8 +22,8 @@
   "artifacts": {
     "python_wheel": {
       "path": "dist/titan-1.0.0-py3-none-any.whl",
-      "size_bytes": 125936,
-      "sha256": "a5e2f10dca632d4a737d88ec4ec2d3f76c15a814969075dbd7008bb6a57cfdf6"
+      "size_bytes": 126049,
+      "sha256": "8da9db4315807d346b96feac6597a57bb2642dfec5595897577a99533a00f964"
     },
     "vscode_vsix": {
       "path": "dist/titan-1.0.0.vsix",
@@ -46,5 +46,5 @@
       "sha256": "f0d69cd8eb68ca6879850461ace628a249ccba779d244fdc26e41a7afe62d24b"
     }
   },
-  "manifest_sha256": "4ecd5abee2ba04fca813236e562e30ad9055f38331db7fd80f26d36694a94838"
+  "manifest_sha256": "0e851ac1a94bacfc61186a59395b2a128428405847082ef354848553f9c0ada1"
 }

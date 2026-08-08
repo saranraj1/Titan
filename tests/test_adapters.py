@@ -147,6 +147,30 @@ def test_generic_agent_protocol_to_json(sample_repo):
     agent.adapter.close()
 
 
+def test_generic_agent_protocol_simulate_change(sample_repo):
+    agent = GenericAgentAdapter(str(sample_repo))
+    # File simulation
+    req1 = AgentAnalysisRequest(operation="simulate_change", target="module_a.py", change_type="file")
+    resp1 = agent.execute(req1)
+    assert resp1.status == "success"
+    assert "direct_fallout" in resp1.result
+
+    # Symbol removal simulation
+    req2 = AgentAnalysisRequest(operation="simulate_change", target="func_a", change_type="remove-symbol")
+    resp2 = agent.execute(req2)
+    assert resp2.status == "success"
+    assert "transitive_fallout" in resp2.result
+
+    # Endpoint simulation via dict
+    resp3 = agent.execute({
+        "operation": "simulate_change",
+        "change_type": "change-endpoint",
+        "target": "module_a.py",
+    })
+    assert resp3.status == "success"
+    agent.adapter.close()
+
+
 def test_version_compatibility_matching():
     assert TitanAdapter.verify_version_compatibility("1.0.0", "1.0.0") is True
 
@@ -155,4 +179,5 @@ def test_version_compatibility_mismatch():
     from titan.adapters.base import VersionMismatchError
     with pytest.raises(VersionMismatchError):
         TitanAdapter.verify_version_compatibility("1.0.0", "2.0.0")
+
 

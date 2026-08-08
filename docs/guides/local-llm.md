@@ -24,7 +24,7 @@ TITAN CLI / Query API (`titan explain`)
 
 1. **Loopback Only**: TITAN strictly enforces loopback hosts (`127.0.0.1`, `localhost`). External or remote URLs are rejected by `resolve_url()`.
 2. **Zero Code Uploads**: 100% offline analysis. No source code or facts are sent to external cloud APIs.
-3. **Vocabulary Hallucination Guard**: `narrate.guard` verifies generated prose against facts and suppresses hallucinated tokens.
+3. **Evidence-Constrained Narration**: `narrate.guard` validates vocabulary against verified facts; unverifiable claims are removed sentence-by-sentence. Note that the guard validates vocabulary, not semantic relationship direction.
 
 ---
 
